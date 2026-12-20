@@ -1,8 +1,8 @@
 {
   "repository": "aladinez/impresa-facture",
-  "revision": "9baffa53f2c00f5845a8a926887f47635f459edf",
-  "stagingRun": "https://github.com/aladinez/impresa-facture/actions/runs/47708794619",
-  "preparedAt": "2026-12-06T22:24:19.038Z",
-  "desktopVersion": "0.2.56",
-  "desktopArchiveSha256": "9054e47ef34923a666751b48125ccc87f505ff3fab2707af728af21ab2ed8a13"
+  "revision": "cb1750456169773a3dab58140f53798ad60b2fc8",
+  "stagingRun": "https://github.com/aladinez/impresa-facture/actions/runs/50687403318",
+  "preparedAt": "2026-12-20T22:21:40.649Z",
+  "desktopVersion": "0.2.57",
+  "desktopArchiveSha256": "800895934ee6ef4fce363cc1622aa5497fd5b63f9523d1f499561c059bcfdef2"
 }
