@@ -36,11 +36,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.22.0
-      - name: Recheck the staging revision after approval
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_STAGING_TOKEN }}
-          RELEASE_SHA: ${{ needs.prepare.outputs.revision }}
-        run: node railway-release.mjs verify staging "$RELEASE_SHA"
       - name: Verify prepared production desktop before changing web
         env:
           GH_TOKEN: ${{ github.token }}

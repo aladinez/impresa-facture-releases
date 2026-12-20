@@ -14,11 +14,11 @@ Production installers are customer releases under the owner’s accepted unsigne
 ## Release process
 
 1. Merge the application PR after **Validate** passes.
-2. Staging web/API deploy, then both desktop variants are built and staging installers publish. Production binaries stay in a draft until approval. Only then is production approval offered.
-3. Approve the single **production** Environment request. Production web/API deploy and production desktop publishes with the **same version and source commit** as staging.
+2. Production desktop installers are built from the exact tested commit and stored in a draft archive with a SHA-256 checksum, then production approval is offered. Staging remains paused to reduce hosting costs.
+3. Approve the single **production** Environment request. Production customer web and API deploy (keeping `@app/admin` paused unless separately promoted) and production desktop publishes with the **same version and source commit**.
 4. The production workflow succeeds after the prepared desktop files publish and the public update feed is verified. Its summary links the installers.
 
-Only approve the latest candidate. A newer staging deployment intentionally blocks approval of an older commit. No manual workflow dispatch, version entry or second production approval is required in the normal flow.
+Only approve the latest candidate. No manual workflow dispatch, version entry or second production approval is required in the normal flow.
 
 The runtime controller scripts are maintained in the private application repository and synchronized here automatically with each ready staging candidate. The protected workflow is installed separately through a reviewed maintainer change; routine bot pushes do not modify workflow files. Application source, updater private keys and customer data remain private. Production data is never copied from staging.
 

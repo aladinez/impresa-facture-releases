@@ -196,12 +196,13 @@ const instances = initial.serviceInstances.edges.map(({ node }) => node);
 const admins = instances.filter((node) => node.serviceName === '@app/admin');
 assert.ok(admins.length <= 1, 'Ambiguous admin service');
 const admin = admins[0];
+const includeAdmin = scope === 'admin' || process.env.INCLUDE_ADMIN === 'true';
 if (scope === 'admin')
   assert.ok(
     admin,
     'Provision/configure the admin service separately before releasing it',
   );
-if (admin) {
+if (includeAdmin && admin) {
   assert.match(admin.serviceId, /^[a-f0-9-]{36}$/);
   const domains = await api(
     'query($project:String!,$environment:String!,$service:String!){domains(projectId:$project,environmentId:$environment,serviceId:$service){serviceDomains{domain}}}',
@@ -231,7 +232,10 @@ checkBaseline(initial);
 services =
   scope === 'admin'
     ? [admin.serviceId]
-    : [...customerServices, ...(admin ? [admin.serviceId] : [])];
+    : [
+        ...customerServices,
+        ...(includeAdmin && admin ? [admin.serviceId] : []),
+      ];
 let requestedDeployments;
 if (operation === 'deploy') {
   // A direct, revision-only patch never consumes unrelated staged dashboard changes.
